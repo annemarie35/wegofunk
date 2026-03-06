@@ -1,0 +1,26 @@
+{
+  "name": "wgf",
+  "version": "1.0.0",
+  "description": "Wegofunk.com est un magazine hébergé par Wmaker, or ce prestataire maintient ce service, mais pour combien de temps encore ?",
+  "homepage": "https://github.com/annemarie35/wegofunk#readme",
+  "bugs": {
+    "url": "https://github.com/annemarie35/wegofunk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/annemarie35/wegofunk.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.4.2"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.18"
+  }
+}
