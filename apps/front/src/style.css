@@ -84,6 +84,37 @@ a { color: inherit; }
   font-weight: 500;
 }
 
+/* Ligne de rubriques, comme le bas de la bannière historique */
+
+.rubrics {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.55rem 0;
+  background: var(--header);
+  border-bottom: 2px solid var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+.rubrics ul {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rubrics li::before {
+  content: '-';
+  margin: 0 0.45em;
+  color: var(--ink);
+  font-weight: 400;
+}
+.rubrics li[data-tone='olive'] { color: var(--olive); }
+.rubrics li[data-tone='amber'] { color: #a35f00; } /* ambre assombri : lisible sur blanc */
+.rubrics li[data-tone='purple'] { color: var(--purple); }
+.rubrics li[data-tone='ink'] { color: var(--ink); }
+.rubrics li[data-tone='red'] { color: var(--red); }
+
 main {
   max-width: 52rem;
   margin: 0 auto;

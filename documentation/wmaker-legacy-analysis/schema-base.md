@@ -71,7 +71,7 @@ Les rubriques et les dossiers sont **la même table** : les `folder_id` des arti
 |---|---|
 | `id` | identifiant interne |
 | `number` | numéro de l'URL publique `…_r<number>.html` |
-| `parent_id` | rubrique parente. `0` et `-1` désignent tous les deux une racine (voir la partie 4) |
+| `parent_id` | rubrique parente. `0` : une **rubrique racine** (CHRONIQUES, NEWS, INTERVIEWS…). `-1` : un **dossier** (Disco, James Brown, P FUNK…), auquel les articles sont rattachés par `post.folder_id` et jamais par `post.parent_id` (**vérifié** : aucun article publié n'a un dossier comme rubrique) |
 | `title`, `description`, `meta_title`, `meta_keywords` | |
 | `type` | `1` (52), `3` (10), `8` (10), `2` (1, ARCHIVES), `5` (1, DVD :: FILMS). Signification **à confirmer** |
 | `type_display` | `liste` (65) ou `mosaique` (9) : gabarit de la page de rubrique |
@@ -167,7 +167,6 @@ Le titre dans l'URL n'est pas une clé : seul le numéro compte. Pour garder les
 
 ## 4. Questions ouvertes
 
-- La différence entre `parent_id = 0` et `parent_id = -1` pour une rubrique. Peut-être : affichée dans le menu ou non.
 - Le sens des valeurs de `section.type` (1, 2, 3, 5, 8).
 - 107 articles ont `parent_id = 0` (sans rubrique) : 74 sont des brèves, ce qui est normal, mais il reste 28 articles et 5 liens à expliquer. Et 35 pointent vers des rubriques absentes de `sections.getAll` (`31787`, `30986`…) : rubriques supprimées, ou rubriques des blogs ?
 - Le rôle de `tag_link.parent_id`.
