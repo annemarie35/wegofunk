@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { fetchArticle, formatDate, NotFoundError, type Article } from '../api'
+import { toneOf } from '../tone'
 
 const props = defineProps<{ number: string }>()
 
@@ -16,7 +17,10 @@ watch(
       article.value = await fetchArticle(Number(n))
       document.title = `${article.value.title ?? 'Article'} · Wegofunk`
     } catch (e) {
-      error.value = e instanceof NotFoundError ? 'Cet article est introuvable.' : String(e)
+      error.value =
+        e instanceof NotFoundError
+          ? "Cet article n'existe pas ou n'est pas publié. Revenez à la liste pour en choisir un autre."
+          : String(e)
     }
   },
   { immediate: true },
@@ -24,14 +28,16 @@ watch(
 </script>
 
 <template>
-  <article>
-    <RouterLink to="/" class="back">← Tous les articles</RouterLink>
+  <div>
+    <RouterLink to="/" class="button secondary back">Tous les articles</RouterLink>
     <p v-if="error" class="error">{{ error }}</p>
-    <p v-else-if="!article">Chargement…</p>
-    <template v-else>
+    <p v-else-if="!article" class="loading">Chargement de l'article…</p>
+    <article v-else class="sheet">
       <p class="meta">
-        {{ article.sectionTitle }}<template v-if="article.folderTitle"> · {{ article.folderTitle }}</template>
-        · {{ formatDate(article.pubDate) }}<template v-if="article.author"> · {{ article.author }}</template>
+        <span v-if="article.sectionTitle" class="sticker" :data-tone="toneOf(article.sectionTitle)">{{ article.sectionTitle }}</span>
+        <span v-if="article.folderTitle" class="sticker" data-tone="3">Dossier {{ article.folderTitle }}</span>
+        <time v-if="article.pubDate" :datetime="article.pubDate">{{ formatDate(article.pubDate) }}</time>
+        <span v-if="article.author">par {{ article.author }}</span>
       </p>
       <h1>{{ article.title }}</h1>
       <p v-if="article.subtitle" class="subtitle">{{ article.subtitle }}</p>
@@ -41,13 +47,13 @@ watch(
         Voir plans/nettoyage-html-articles.md avant de mettre ce site en ligne.
       -->
       <div v-if="article.bodyHtml" class="body" v-html="article.bodyHtml"></div>
-      <p v-else class="empty">Le corps de cet article n'a pas été retrouvé dans les exports.</p>
-      <ul v-if="article.tags.length" class="tags">
-        <li v-for="t in article.tags" :key="t">{{ t }}</li>
+      <p v-else class="empty">Le texte de cet article manque dans les sauvegardes de Wmaker.</p>
+      <ul v-if="article.tags.length" class="tags" aria-label="Tags">
+        <li v-for="t in article.tags" :key="t" class="sticker" :data-tone="toneOf(t)">{{ t }}</li>
       </ul>
       <p v-if="article.url" class="source">
-        <a :href="article.url" rel="noopener" target="_blank">Voir sur le site d'origine</a>
+        <a :href="article.url" rel="noopener" target="_blank">Voir l'article sur wegofunk.com</a>
       </p>
-    </template>
-  </article>
+    </article>
+  </div>
 </template>

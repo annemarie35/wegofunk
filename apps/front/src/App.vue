@@ -1,7 +1,7 @@
 <template>
   <header class="site-header">
     <RouterLink to="/" class="logo">Wegofunk</RouterLink>
-    <span class="tagline">Archives du magazine funk &amp; soul, 2000-2014</span>
+    <p class="tagline">Le magazine funk, soul et groove, de 2000 à 2014. Toutes les chroniques, interviews et news, en archive.</p>
   </header>
   <main>
     <RouterView />
