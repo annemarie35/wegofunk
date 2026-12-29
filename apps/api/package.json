@@ -1,0 +1,24 @@
+{
+  "name": "@wegofunk/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API hapi qui sert les articles de la base wmaker",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@hapi/hapi": "^21.4.15",
+    "close-with-grace": "^2.5.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}

@@ -29,6 +29,9 @@ API Wmaker + exports XML ──► base PostgreSQL reconstituée (schéma `wmake
 
 | Dossier | Contenu | Versionné ? |
 |---|---|---|
+| `apps/api/` | L'API hapi (TypeScript) qui sert les articles de la base PostgreSQL | oui |
+| `apps/front/` | Le front Vite + Vue 3 (TypeScript) qui affiche les articles | oui |
+| `plans/` | Les plans de travail : aspiration du site, nettoyage du HTML… | oui |
 | `migration-scripts/` | Tous les scripts : `fetch-api/` (collecte via l'API), `article-reconstruction/`, `xml/`, `from-xml-to-db/`, `to-postgres/`, le client `wm-api.js` | oui |
 | `first-tests/` | Les premiers essais : découpage du XML, prototype d'archive HTML | oui (sauf les exports XML bruts) |
 | `documentation/wmaker-legacy-analysis/` | La structure des données Wmaker (articles, commentaires, photos, utilisateurs…) | oui |
@@ -40,13 +43,15 @@ Les scripts sont dans `migration-scripts/` et les données dans `data/`. Les che
 ## 3. Préparer l'environnement (une seule fois)
 
 ### Prérequis
-- **Node.js** 20 ou plus récent (requis par vitest 4)
+- **Node.js** 24 ou plus récent : `apps/api` est en TypeScript exécuté directement par Node (type stripping), sans compilation
+- **pnpm** : le dépôt est un workspace pnpm (`pnpm-workspace.yaml`), avec `apps/*` comme paquets
+- **Docker** (avec Colima), pour la base PostgreSQL locale
 - **Python** 3.8 ou plus récent, avec `requests` (et `psycopg2-binary` pour Postgres)
 - **direnv**, pour charger les secrets automatiquement
 
 ### Installation
 ```bash
-npm install                     # fast-xml-parser et vitest
+pnpm install                    # toutes les dépendances : racine (fast-xml-parser, vitest), apps/api et apps/front
 pip install requests            # pour les scripts Python qui appellent l'API
 ```
 
@@ -127,7 +132,7 @@ node migration-scripts/article-reconstruction/reconstruct.js
 
 Tests :
 ```bash
-npm test                        # vitest, dont migration-scripts/article-reconstruction/reconstruct.test.mjs
+pnpm test                       # vitest, dont migration-scripts/article-reconstruction/reconstruct.test.mjs
 ```
 Les tests lisent les données de `data/article-reconstruction/` : ils échouent si ce dossier est absent.
 
@@ -185,6 +190,44 @@ Le fichier recrée le schéma `wmaker` dans une transaction : on peut le recharg
 Tests : `npx vitest run migration-scripts/to-postgres` (ils n'ont pas besoin de `data/`).
 
 Arrêter : `docker compose down`. Tout effacer, données comprises : `docker compose down -v`.
+
+### Étape 7 — Servir et afficher les articles (API et front)
+
+Deux applications dans `apps/`, qui lisent la base PostgreSQL de l'étape 6.
+
+| Application | Technologie | Adresse en développement |
+|---|---|---|
+| `apps/api` | hapi 21, `pg`, TypeScript exécuté par Node | `http://127.0.0.1:3000` |
+| `apps/front` | Vite, Vue 3, vue-router, TypeScript | `http://localhost:5173` |
+
+**Prérequis** : le conteneur PostgreSQL démarré et chargé (étape 6), et `DATABASE_URL` dans `.envrc` (voir `.envrc.example`).
+
+```bash
+pnpm dev                        # lance l'API et le front en parallèle
+pnpm test:apps                  # tests de chaque application (node:test pour l'API)
+pnpm typecheck                  # vérification des types (tsc pour l'API, vue-tsc pour le front)
+pnpm --filter @wegofunk/front build   # build du front dans apps/front/dist/
+```
+
+Le front appelle `/api/…`. En développement, Vite redirige ces appels vers l'API (`server.proxy` dans `apps/front/vite.config.ts`).
+
+**Les routes de l'API**, en lecture seule :
+
+| Route | Réponse |
+|---|---|
+| `GET /api/health` | `{ "status": "ok" }` |
+| `GET /api/articles?page=N` | 20 articles publiés par page, du plus récent au plus ancien, et le total |
+| `GET /api/articles/{number}` | un article complet : métadonnées, tags et corps HTML |
+
+- Seuls les articles et les liens **publiés** du site principal sont servis. Les brèves, qui ont une autre adresse (`/notes/…_b<id>.html`), viendront plus tard.
+- `page` et `number` sont contrôlés avant tout accès à la base, et les requêtes SQL sont paramétrées.
+- Variables facultatives : `API_PORT` (3000 par défaut) et `API_HOST` (`127.0.0.1` par défaut, donc accessible seulement depuis la machine).
+
+**Les pages du front** : `/` (la liste paginée, avec `?page=N`) et `/article/{number}` (un article).
+
+⚠️ **Le corps des articles est affiché tel quel** (`v-html`), sans nettoyage : c'est un choix provisoire. Il contient des scripts tiers et d'anciens lecteurs Flash. Voir [plans/nettoyage-html-articles.md](../plans/nettoyage-html-articles.md) avant toute mise en ligne.
+
+⚠️ **Les images viennent encore de Wmaker** (`www.wegofunk.com/photo/…`) : elles disparaîtront à la fermeture du service.
 
 ### Autres outils
 

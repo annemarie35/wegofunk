@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    exclude: [".claude/**", "node_modules/**"],
+    // apps/* ont leurs propres tests, lancés par `pnpm test:apps`.
+    exclude: [".claude/**", "**/node_modules/**", "apps/**"],
   },
 });

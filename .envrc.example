@@ -11,3 +11,6 @@ export WM_API_SIG_USER_GETALL=""
 
 # Base PostgreSQL locale (docker-compose.yml), accessible sur 127.0.0.1:5433.
 export POSTGRES_PASSWORD=""
+# API apps/api : connexion à la base locale, construite à partir du mot de passe ci-dessus.
+export DATABASE_URL="postgresql://wegofunk:${POSTGRES_PASSWORD}@localhost:5433/wegofunk"
+# Facultatif : export API_PORT=3000 ; export API_HOST=127.0.0.1

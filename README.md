@@ -33,7 +33,25 @@ Voici les options que j’ai identifiées :
 Une version "scrappée" était disponible, ainsi que les versions successives, sur [https://funk.free.fr/](https://funk.free.fr/). C'était un instanné pris en 2012. Hélas, free a supprimé récemment cet accès.
 Je suis donc partie sur les pistes 2 et 3. À savoir, récupérer un maximum de données.
 
+## Démarrage rapide
+
+Le dépôt est un workspace pnpm. Il faut Node.js 24 ou plus récent, pnpm, Docker et direnv.
+
+```bash
+pnpm install
+cp .envrc.example .envrc && direnv allow     # puis renseigner POSTGRES_PASSWORD
+node migration-scripts/to-postgres/build-sql.mjs
+docker compose up -d
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U wegofunk -d wegofunk < data/postgres/wegofunk.sql
+pnpm dev                                      # API sur :3000, front sur http://localhost:5173
+```
+
+Le détail de chaque étape est dans [fonctionnement et scripts à lancer](documentation/fonctionnement-et-scripts.md).
+
 ## Documentation
 
 - [Fonctionnement et scripts à lancer](documentation/fonctionnement-et-scripts.md)
+- [Schéma reconstitué de la base Wmaker](documentation/wmaker-legacy-analysis/schema-base.md)
+- [Base PostgreSQL locale](migration-scripts/to-postgres/README.md)
+- Plans : [aspiration du site](plans/aspiration-site-statique.md), [nettoyage du HTML des articles](plans/nettoyage-html-articles.md)
 - [Journal du projet](JOURNAL.md)
