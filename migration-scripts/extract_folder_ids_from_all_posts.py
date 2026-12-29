@@ -1,8 +1,12 @@
 import json
 import csv
 
-INPUT_FILE = "../../data/api-wmaker-analysis/posts/post-getAll-full.json"
-OUTPUT_FILE = "../../data/api-wmaker-analysis/posts/folder_ids.csv"
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "from-api-wmaker"
+
+INPUT_FILE = DATA_DIR / "posts" / "post-getAll-full.json"
+OUTPUT_FILE = DATA_DIR / "posts" / "folder_ids.csv"
 
 with open(INPUT_FILE, encoding="utf-8") as f:
     data = json.load(f)
