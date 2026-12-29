@@ -1,6 +1,9 @@
 # Commentaires 
 
 (Total : 1416 Commentaires)
+
+- object_id : l'id de l'objet associé (article, photo, produit boutique) 
+- le get et le getAll ne renvoie pas le même comment... 
 Un exemple de commentaire dans le fichier xml de backup fourni par wmaker via la plateforme d'administration : 
 
 ```xml 
