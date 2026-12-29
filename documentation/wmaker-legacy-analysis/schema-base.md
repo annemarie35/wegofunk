@@ -177,7 +177,7 @@ Le titre dans l'URL n'est pas une clé : seul le numéro compte. Pour garder les
 ## 5. La base PostgreSQL reconstituée
 
 Ce schéma est implémenté dans `migration-scripts/to-postgres/schema.sql`, et chargé avec les données de l'API et des exports XML. Voir l'étape 6 de [fonctionnement-et-scripts.md](../fonctionnement-et-scripts.md).
-Premier chargement, le 2026-12-29 : 3 901 articles, mais seulement **1 345 avec leur corps complet**, venu du XML. Pour les autres, il manque les exports de 2001 à 2009.
+Chargement du 2026-12-29, avec les exports XML de 2001 à 2026 : **3 723 articles sur 3 901 ont leur corps complet**, venu du XML. 178 articles restent sans corps : les 74 brèves, que Wmaker n'inclut pas dans ses exports XML, 28 liens, qui n'ont sans doute qu'une adresse, et 76 articles. Parmi ces 178, 68 figurent dans les exports, mais sans contenu.
 
 ## 6. Lien avec la base de migration existante
 

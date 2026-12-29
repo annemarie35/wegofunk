@@ -115,6 +115,8 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 - `migration-scripts/to-postgres/` : `build-sql.mjs` écrit `data/postgres/wegofunk.sql` à partir des fichiers locaux, sans dépendance de plus, avec ses tests vitest.
 - `docker-compose.yml` : PostgreSQL 17 sur `127.0.0.1:5433`, avec le mot de passe dans `.envrc` (`POSTGRES_PASSWORD`).
 - Premier chargement : 3 901 articles, 74 rubriques, 1 418 commentaires, 2 635 tags, 1 572 articles XML (dont 218 pour les blogs Le Mange Disque et Dj Mys 35). Seuls 1 345 articles ont leur corps complet : il manque les exports XML de 2001 à 2009.
+- Ajout des exports XML de 2001 à 2009, de 2013, et de 2014 à 2026, ainsi qu'une nouvelle version de 2010, 2011 et 2012. Quand deux exports se recoupent, `build-sql.mjs` garde le plus récent.
+- Second chargement : 4 009 articles XML (3 791 pour le site principal) et 1 484 commentaires XML. **3 723 articles sur 3 901 ont maintenant leur corps complet.** Il reste 178 articles sans corps : les 74 brèves, absentes des exports XML, 28 liens et 76 articles.
 
 ---
 
@@ -126,7 +128,8 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 
 ## Reste à faire
 
-- [ ] Exporter en XML les années manquantes : 2005 à 2009. Les exports couvrent déjà 2001-2004, 2010, 2011 et 2012 à 2026.
+- [x] Exporter en XML les années manquantes : fait le 2026-12-29, les exports couvrent désormais 2001 à 2026.
+- [ ] Récupérer le contenu des 74 brèves par l'API (`paragraph.getAll`), puisqu'elles ne sont pas dans les exports XML.
 - [ ] Télécharger tous les médias (images, sons, galeries).
 - [ ] Faire une copie HTML complète du site, comme filet de sécurité.
 - [ ] Sauvegarder les blogs et les formulaires.

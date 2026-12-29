@@ -175,7 +175,7 @@ Pour repartir d'une base propre sans effacer le volume, il suffit de recharger l
 
 ## Limites connues
 
-- **Seuls 1 345 articles sur 3 901 ont leur corps complet**, venu du XML. Il manque les exports de 2001 à 2009.
+- **3 723 articles sur 3 901 ont leur corps complet**, venu du XML. 178 articles restent sans corps : les 74 brèves, que Wmaker n'inclut pas dans ses exports XML, 28 liens, qui n'ont sans doute qu'une adresse, et 76 articles. Parmi ces 178, 68 figurent dans les exports, mais sans contenu. Pour les brèves, il faudra passer par l'API (`paragraph.getAll`).
 - **Les paragraphes séparés ne sont connus que pour un seul article** (« Les mille vies de Melvin »).
 - **Le champ `author` est souvent vide** : seul `post.get` le donne, article par article.
 - **Pas de sauvegarde XML** pour les blogs Paris Funk Orchestra et Hocus Pocus.
