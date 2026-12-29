@@ -150,7 +150,7 @@ Ce sont des modules de Wmaker, listés dans le plan du site. Toutes ces adresses
 | Galerie | `/photos/` | 47 galeries, 390 photos (voir [photos.md](photos.md)) |
 | Vidéos | `/videos/` | |
 | Agenda | `/agenda-soiree-concert-funk-soul/` | |
-| Brèves | `/actualite-news-soul-funk/` | les articles de type `breve` (74) |
+| Brèves | `/actualite-news-soul-funk/` | les articles de type `breve` (74). Chaque brève a pour adresse `/notes/<titre>_b<id>.html`, avec l'`id` interne et non le `number` |
 | Tags | `/tags/` | 2 716 tags, chacun avec sa page `/tags/<Nom>/`. C'est l'entrée « LES DOSSIERS » du menu |
 | Forum | `/forum/` | « Vos commentaires sur les articles publiés » |
 | Réseau social | `/social/` | |

@@ -40,14 +40,14 @@ Le site principal et chacun des quatre blogs sont des **sites** distincts dans W
 | Colonne | Type | Rôle |
 |---|---|---|
 | `id` | entier, clé | identifiant interne, celui de l'URL du back-office `/admin/page/<id>/` et du `wp:post_id` du XML |
-| `number` | entier | numéro visible dans l'URL publique `…_a<number>.html`. **Unique seulement par type** : les brèves ont leur propre numérotation (16 numéros, de 336 à 351, sont à la fois une brève et un article) |
+| `number` | entier | numéro visible dans l'URL publique `…_a<number>.html` des articles et des liens. **Les brèves ont leur propre numérotation** (16 numéros, de 336 à 351, sont à la fois une brève et un article), mais ce n'est pas un problème : l'URL d'une brève utilise son `id` (voir la partie 3) |
 | `type` | texte | `''` article (3 669), `lien` (158), `breve` (74) |
 | `status` | texte | `''` publié (2 472), `nonpret` (909), `stock` (314), `soumis` (185), `invis` (12), `del` (9) |
 | `title`, `subtitle`, `summary`, `leadin` | texte | titre, sous-titre, résumé, chapeau |
 | `meta_title` | texte | titre pour le référencement |
 | `author` | texte libre | nom affiché ; complet seulement avec `post.get` |
 | `owner` | entier → `admin_account` | compte d'administration qui a créé l'article (32 valeurs) |
-| `parent_id` | entier → `section` | rubrique (64 valeurs) |
+| `parent_id` | entier → `section` | rubrique (64 valeurs). Toujours `0` pour une brève, qui n'a pas de rubrique |
 | `folder_id` | entier → `section`, 0 si aucun | dossier (24 dossiers utilisés, 1 337 articles) |
 | `pub_date`, `modified_date` | date | |
 | `position` | entier | pondération dans les listes |
@@ -154,8 +154,8 @@ C'est la cible de `post.owner`, avec 32 comptes. **Aucune des valeurs de `owner`
 
 | Objet | URL publique | Identifiant utilisé |
 |---|---|---|
-| article | `/<titre>_a<number>.html` | `post.number` |
-| brève | **à confirmer** : forcément différente de celle d'un article, puisque les numéros se recoupent | `post.number` |
+| article ou lien | `/<titre>_a<number>.html` | `post.number` (**vérifié** sur les 3 669 articles et les 158 liens) |
+| brève | `/notes/<titre>_b<id>.html`, listées sur `/actualite-news-soul-funk/` | `post.id`, et non `number` (**vérifié** sur les 74 brèves) |
 | rubrique ou dossier | `/<titre>_r<number>.html?start=N` | `section.number` |
 | galerie | `/photos/<titre>_ga<n>.html` | **à confirmer** |
 | tag | `/tags/<tag>/` | `tag_link.tag` |
@@ -169,10 +169,10 @@ Le titre dans l'URL n'est pas une clé : seul le numéro compte. Pour garder les
 
 - La différence entre `parent_id = 0` et `parent_id = -1` pour une rubrique. Peut-être : affichée dans le menu ou non.
 - Le sens des valeurs de `section.type` (1, 2, 3, 5, 8).
-- 107 articles ont `parent_id = 0` (sans rubrique), et 35 pointent vers des rubriques absentes de `sections.getAll` (`31787`, `30986`…) : rubriques supprimées, ou rubriques des blogs ?
+- 107 articles ont `parent_id = 0` (sans rubrique) : 74 sont des brèves, ce qui est normal, mais il reste 28 articles et 5 liens à expliquer. Et 35 pointent vers des rubriques absentes de `sections.getAll` (`31787`, `30986`…) : rubriques supprimées, ou rubriques des blogs ?
 - Le rôle de `tag_link.parent_id`.
 - Les tables des pièces jointes, des photos de galerie, de l'annuaire et de la boutique.
-- Les formulaires et les brèves (`type = 'note'` d'après [notes.ms](notes.ms), mais `breve` dans `post.getAll`), et la forme de l'URL d'une brève.
+- Les formulaires et les brèves (`type = 'note'` d'après [notes.ms](notes.ms), mais `breve` dans `post.getAll`), .
 
 ## 5. La base PostgreSQL reconstituée
 

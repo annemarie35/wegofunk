@@ -202,4 +202,4 @@ Arrêter : `docker compose down`. Tout effacer, données comprises : `docker com
 - **Plusieurs identifiants pour un même article** :
   - `id` (ex. `59091081`) : l'identifiant interne, utilisé par l'API et dans l'URL du back-office `/admin/page/<id>/` ;
   - `number` (ex. `4171`) : le numéro public, dans l'URL `…_a4171.html`. C'est lui qu'il faudra garder pour les redirections.
-  - Les brèves ont **leur propre numérotation** : la brève 336 et l'article 336 coexistent. `number` n'est donc unique que pour un même type.
+  - Les brèves ont **leur propre numérotation** : la brève 336 et l'article 336 coexistent. Mais l'URL d'une brève utilise son `id` : `/notes/<titre>_b<id>.html`, par exemple `/notes/test-breve_b82950439.html`. Pour les redirections, il faut donc garder `number` pour les articles et les liens, et `id` pour les brèves.

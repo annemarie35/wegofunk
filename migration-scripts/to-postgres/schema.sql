@@ -57,7 +57,8 @@ CREATE TABLE admin_account (
 CREATE TABLE post (
     id               bigint PRIMARY KEY,        -- id du back-office et wp:post_id
     site_id          text NOT NULL REFERENCES site,
-    number           integer,                   -- URL publique …_a<number>.html (pas unique !)
+    number           integer,                   -- URL …_a<number>.html des articles et des liens (pas unique :
+                                                -- les brèves ont leur numérotation, et leur URL est /notes/…_b<id>.html)
     type             text,                      -- 'article', 'lien', 'breve'
     status           text,                      -- 'publie', 'nonpret', 'stock', 'soumis', 'invis', 'del'
     title            text,
