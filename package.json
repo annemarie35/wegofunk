@@ -18,7 +18,8 @@
   "scripts": {
     "test": "vitest",
     "test:apps": "pnpm -r --if-present test",
-    "dev": "pnpm -r --parallel --if-present dev"
+    "dev": "pnpm -r --parallel --if-present dev",
+    "typecheck": "pnpm -r --if-present typecheck"
   },
   "dependencies": {
     "fast-xml-parser": "^5.4.2"

@@ -118,6 +118,15 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 - Ajout des exports XML de 2001 à 2009, de 2013, et de 2014 à 2026, ainsi qu'une nouvelle version de 2010, 2011 et 2012. Quand deux exports se recoupent, `build-sql.mjs` garde le plus récent.
 - Second chargement : 4 009 articles XML (3 791 pour le site principal) et 1 484 commentaires XML. **3 723 articles sur 3 901 ont maintenant leur corps complet.** Il reste 178 articles sans corps : les 74 brèves, absentes des exports XML, 28 liens et 76 articles.
 
+## 2026-12-29 — Workspace pnpm, API hapi et front Vue
+
+- Le dépôt passe de npm à un **workspace pnpm** (`pnpm-workspace.yaml`, `apps/*`). `package-lock.json` est remplacé par `pnpm-lock.yaml`.
+- `apps/api` : API **hapi** en TypeScript, exécuté directement par Node 26 (type stripping, sans compilation). Elle lit la vue `wmaker.article` et sert la liste paginée des articles publiés et chaque article par son numéro. Tests avec `node:test` et `server.inject`.
+- `apps/front` : **Vite + Vue 3 + vue-router**, en TypeScript. Deux pages : la liste des articles et un article. En développement, Vite redirige `/api` vers l'API.
+- Premier essai sur la vraie base : 2 418 articles et liens publiés servis.
+- **Le HTML des articles est affiché tel quel**, pour l'instant. Il contient 20 scripts tiers, 10 attributs `on…` et 1 019 anciens lecteurs Flash. L'analyse et les options sont dans `plans/nettoyage-html-articles.md`.
+- Le travail est sur la branche `feat/pnpm-workspace-front-api`.
+
 ---
 
 ## Points d'attention
@@ -133,6 +142,8 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 - [ ] Télécharger tous les médias (images, sons, galeries).
 - [ ] Faire une copie HTML complète du site, comme filet de sécurité.
 - [ ] Sauvegarder les blogs et les formulaires.
+- [ ] Nettoyer le HTML des articles et convertir les lecteurs Flash (voir `plans/nettoyage-html-articles.md`).
+- [ ] Servir les brèves dans l'API et le front (`/notes/…_b<id>.html`).
 - [ ] Choisir le format cible d'un article (Markdown et ses métadonnées).
 - [ ] Appliquer la reconstitution à tous les articles.
 - [ ] Générer le site statique et mettre en place les redirections.
