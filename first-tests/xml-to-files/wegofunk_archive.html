@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives Wegofunk - Magazine Funk, Soul, Jazz & Latin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c1810;
+            background: linear-gradient(135deg, #f4f1e8 0%, #e8dcc0 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            background: rgba(255,255,255,0.9);
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 1rem;
+            border-left: 4px solid #d2691e;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border: 2px solid #d2691e;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: #8b4513;
+            box-shadow: 0 0 5px rgba(139, 69, 19, 0.3);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #d2691e;
+            transform: translateY(-2px);
+        }
+        
+        .articles-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #d2691e;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .article-title {
+            font-size: 1.3rem;
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .article-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-excerpt {
+            color: #444;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .article-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .category-tag {
+            background: #f0e6d2;
+            color: #8b4513;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid #d2691e;
+        }
+        
+        .footer {
+            background: #8b4513;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎵 Archives Wegofunk</h1>
+        <p>Magazine Funk, Soul, Jazz, Latin & Afrogrooves • 2006-2012</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">702</div>
+            <div>Articles</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">22</div>
+            <div>Catégories</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div>Années</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2006-2012</div>
+            <div>Période</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="🔍 Rechercher dans les archives (titre, contenu, auteur...)">
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous les articles</button>
+            <button class="filter-btn" data-filter="year-2014">2014</button>
+            <button class="filter-btn" data-filter="year-2013">2013</button>
+            <button class="filter-btn" data-filter="year-2012">2012</button>
+            <button class="filter-btn" data-filter="year-2011">2011</button>
+            <button class="filter-btn" data-filter="year-2010">2010</button>
+            <button class="filter-btn" data-filter="cat-LE-SON-DU-JOUR">LE-SON-DU-JOUR</button>
+            <button class="filter-btn" data-filter="cat-GOODIES-VIDEO-MP3">GOODIES-VIDEO-MP3</button>
+            <button class="filter-btn" data-filter="cat-CD-VINYLS">CD-VINYLS</button>
+            <button class="filter-btn" data-filter="cat-NEWS">NEWS</button>
+            <button class="filter-btn" data-filter="cat-LES-BLOGS">LES-BLOGS</button>
+            <button class="filter-btn" data-filter="cat-INTERVIEWS">INTERVIEWS</button>
+        </div>
+        
+        <div class="articles-grid" id="articles-container">
+            <div class="article-card" data-year="2011" data-categories="NEWS" data-author="None" data-content="BT Express en concert à Paris " data-filter-classes="year-2011 cat-NEWS">
+                <h2 class="article-title">BT Express en concert à Paris</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="PORTRAITS" data-author="None" data-content="Isaac Hayes : Black Moses " data-filter-classes="year-2011 cat-PORTRAITS">
+                <h2 class="article-title">Isaac Hayes : Black Moses</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">PORTRAITS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Le nouvel album des Roots en écoute sur NPR ! " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Le nouvel album des Roots en écoute sur NPR !</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="The Dutch Rythem Steel & Show Band - Down By The River " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">The Dutch Rythem Steel & Show Band - Down By The River</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="Irma Thomas - Ruler of My Heart " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Irma Thomas - Ruler of My Heart</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Wegofunk partenaire de la tournée de Martha High " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Wegofunk partenaire de la tournée de Martha High</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Un nouveau documentaire sur Bob Marley " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Un nouveau documentaire sur Bob Marley</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Native Son - Whispering Eyes " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Native Son - Whispering Eyes</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Playlist Groovy Brésil ! 20 titres à écouter pour découvrir le meilleur du son funk et soul brésilien " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Playlist Groovy Brésil ! 20 titres à écouter pour découvrir le meilleur du son funk et soul brésilien</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Un titre du nouvel album d'Ebo Taylor en téléchargement " data-filter-classes="year-2012 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Un titre du nouvel album d'Ebo Taylor en téléchargement</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Nick Ingman – Come Together " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Nick Ingman – Come Together</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="Chuck Wilder - The Clown " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Chuck Wilder - The Clown</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="LES-BLOGS" data-author="Michel-Guinand" data-content="Leroy Hutson- Getting It On . 1973 " data-filter-classes="year-2010 cat-LES-BLOGS">
+                <h2 class="article-title">Leroy Hutson- Getting It On . 1973</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ Michel-Guinand
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LES-BLOGS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="CD-VINYLS" data-author="None" data-content="Sharon Jones & The Dap-Kings - Soul Time ! " data-filter-classes="year-2011 cat-CD-VINYLS">
+                <h2 class="article-title">Sharon Jones & The Dap-Kings - Soul Time !</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="Wegofunk" data-content="James Brown - Get Up and Drive Your Funky Soul " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">James Brown - Get Up and Drive Your Funky Soul</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Wegofunk
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="FOCUS" data-author="Frankie-Donald" data-content="Alain Peters & Caméléon : La Rosée Si Feuilles Songes (1977, Royal) " data-filter-classes="year-2011 cat-FOCUS">
+                <h2 class="article-title">Alain Peters & Caméléon : La Rosée Si Feuilles Songes (1977, Royal)</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Frankie-Donald
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="INTERVIEWS" data-author="None" data-content="Interview - Gerald Jazzman (Londres/Uk) " data-filter-classes="year-2012 cat-INTERVIEWS">
+                <h2 class="article-title">Interview - Gerald Jazzman (Londres/Uk)</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">INTERVIEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Boo and The Tru-Tones - Let Me Get Stoned " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Boo and The Tru-Tones - Let Me Get Stoned</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Stones Throw lance son service de téléchargement digital " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Stones Throw lance son service de téléchargement digital</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="CD-VINYLS" data-author="None" data-content="Ivana Parnasso – Spirograph " data-filter-classes="year-2012 cat-CD-VINYLS">
+                <h2 class="article-title">Ivana Parnasso – Spirograph</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="COMPIL" data-author="None" data-content="The Best of Perception & Today Records (Compiled by DJ Spinna and BBE Soundsystem) " data-filter-classes="year-2012 cat-COMPIL">
+                <h2 class="article-title">The Best of Perception & Today Records (Compiled by DJ Spinna and BBE Soundsystem)</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">COMPIL</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Michel Petrucciani - Cantabile " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Michel Petrucciani - Cantabile</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="INTERVIEWS" data-author="None" data-content="Interview - Patrice Rushen " data-filter-classes="year-2010 cat-INTERVIEWS">
+                <h2 class="article-title">Interview - Patrice Rushen</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">INTERVIEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="Wegofunk" data-content="Chicago Gangsters - Gangster Boogie " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Chicago Gangsters - Gangster Boogie</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Wegofunk
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="COMPIL" data-author="None" data-content="Eccentric Soul - The Nickel and Penny Labels " data-filter-classes="year-2011 cat-COMPIL">
+                <h2 class="article-title">Eccentric Soul - The Nickel and Penny Labels</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">COMPIL</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Soirée hommage à Chuck Brown le 1er juin 2012 aux Disquaires (Entrée libre) " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Soirée hommage à Chuck Brown le 1er juin 2012 aux Disquaires (Entrée libre)</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Le deuxième album de Radek Azul Band à nouveau disponible " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Le deuxième album de Radek Azul Band à nouveau disponible</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Stanley Turrentine – Pieces Of Dreams " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Stanley Turrentine – Pieces Of Dreams</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="INTERVIEWS" data-author="None" data-content="Les mille vies de Melvin " data-filter-classes="year-2011 cat-INTERVIEWS">
+                <h2 class="article-title">Les mille vies de Melvin</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">INTERVIEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="INTERVIEWS" data-author="None" data-content="Les mille vies de Melvin " data-filter-classes="year-2011 cat-INTERVIEWS">
+                <h2 class="article-title">Les mille vies de Melvin</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">INTERVIEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="SPOT-ON" data-author="Mys35" data-content="Patchworks for president ! " data-filter-classes="year-2011 cat-SPOT-ON">
+                <h2 class="article-title">Patchworks for president !</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Mys35
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">SPOT-ON</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="SPOT-ON" data-author="Mys35" data-content="Patchworks for president ! " data-filter-classes="year-2011 cat-SPOT-ON">
+                <h2 class="article-title">Patchworks for president !</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Mys35
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">SPOT-ON</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="CD-VINYLS" data-author="Muzul--" data-content="Radek Azul band - In The Name Of Radek " data-filter-classes="year-2010 cat-CD-VINYLS">
+                <h2 class="article-title">Radek Azul band - In The Name Of Radek</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ Muzul--
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Elegante Orchestra – Prometeus " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Elegante Orchestra – Prometeus</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="L'album de Georgia Anne Muldrow en écoute (produit par Madlib) " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">L'album de Georgia Anne Muldrow en écoute (produit par Madlib)</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="CD-VINYLS" data-author="None" data-content="Bo Diddley - The Black Gladiator " data-filter-classes="year-2012 cat-CD-VINYLS">
+                <h2 class="article-title">Bo Diddley - The Black Gladiator</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Art Farmer - Soulsides " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Art Farmer - Soulsides</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="James Brown - Nature Boy & I Never Loved A Man The Way I Love You " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">James Brown - Nature Boy & I Never Loved A Man The Way I Love You</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Daptone vous ouvre ses portes " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Daptone vous ouvre ses portes</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="The-Real-Muzul" data-content="James Brown - Papa Don't Take No Mess & My Thang " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">James Brown - Papa Don't Take No Mess & My Thang</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ The-Real-Muzul
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Sharon Jones en live " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Sharon Jones en live</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="THE-END" data-author="None" data-content="Vous aimez et soutenez Wegofunk ? Dites-le nous ! " data-filter-classes="year-2012 cat-THE-END">
+                <h2 class="article-title">Vous aimez et soutenez Wegofunk ? Dites-le nous !</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">THE-END</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="THE-END" data-author="None" data-content="Vous aimez et soutenez Wegofunk ? Dites-le nous ! " data-filter-classes="year-2012 cat-THE-END">
+                <h2 class="article-title">Vous aimez et soutenez Wegofunk ? Dites-le nous !</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">THE-END</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="INTERVIEWS" data-author="None" data-content="Interview - Andreya Triana " data-filter-classes="year-2011 cat-INTERVIEWS">
+                <h2 class="article-title">Interview - Andreya Triana</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">INTERVIEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="REEDITIONS" data-author="None" data-content="Orlando Julius and The Afro Sounders " data-filter-classes="year-2011 cat-REEDITIONS">
+                <h2 class="article-title">Orlando Julius and The Afro Sounders</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">REEDITIONS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="Les-news" data-author="None" data-content="Wegofunk est à l'honneur sur Mixcloud " data-filter-classes="year-2011 cat-Les-news">
+                <h2 class="article-title">Wegofunk est à l'honneur sur Mixcloud</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">Les-news</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Grande enquête sur Wegofunk " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Grande enquête sur Wegofunk</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="PORTRAITS" data-author="None" data-content="Raphael Herlem Quintet : fusion élémentaire " data-filter-classes="year-2012 cat-PORTRAITS">
+                <h2 class="article-title">Raphael Herlem Quintet : fusion élémentaire</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">PORTRAITS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Guts vous dévoile ses samples " data-filter-classes="year-2012 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Guts vous dévoile ses samples</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="About" data-author="None" data-content="Ils parlent de nous " data-filter-classes="year-2012 cat-About">
+                <h2 class="article-title">Ils parlent de nous</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">About</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Cassiano - Central Do Brasil " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Cassiano - Central Do Brasil</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Deux titres du nouvel album des Monophonics en écoute " data-filter-classes="year-2012 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Deux titres du nouvel album des Monophonics en écoute</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="FOCUS" data-author="None" data-content="Le concert de Batida à Lisbonne en direct " data-filter-classes="year-2012 cat-FOCUS">
+                <h2 class="article-title">Le concert de Batida à Lisbonne en direct</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Le son du jour en campagne – Grandmaster Flash & The Furious Five– The Message " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Le son du jour en campagne – Grandmaster Flash & The Furious Five– The Message</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="CD-VINYLS" data-author="None" data-content="Gilles Peterson presents Havana Cultura : The Search Continues " data-filter-classes="year-2011 cat-CD-VINYLS">
+                <h2 class="article-title">Gilles Peterson presents Havana Cultura : The Search Continues</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Un extrait de la nouvelle sortie Soundway : Black Truth Rhythm Band " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Un extrait de la nouvelle sortie Soundway : Black Truth Rhythm Band</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Gian Piero Reverberi – Bahia " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Gian Piero Reverberi – Bahia</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2014" data-categories="NEWS" data-author="None" data-content="Revue de presse # RT6AeF45 Industrie musicale, disques, artistes et prospective " data-filter-classes="year-2014 cat-NEWS">
+                <h2 class="article-title">Revue de presse # RT6AeF45 Industrie musicale, disques, artistes et prospective</h2>
+                <div class="article-meta">
+                    📅 2014 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="LES-BLOGS" data-author="Michel-Guinand" data-content="The Coasters - Love Potion # 9 " data-filter-classes="year-2010 cat-LES-BLOGS">
+                <h2 class="article-title">The Coasters - Love Potion # 9</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ Michel-Guinand
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LES-BLOGS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Bobby Womack va sortir un nouvel album " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Bobby Womack va sortir un nouvel album</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Duke Ellington – Tina " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Duke Ellington – Tina</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="CD-VINYLS" data-author="None" data-content="Father’s Children – Who’s Gonna Save The World " data-filter-classes="year-2011 cat-CD-VINYLS">
+                <h2 class="article-title">Father’s Children – Who’s Gonna Save The World</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="CD-VINYLS" data-author="None" data-content="The Soul Snatchers - Scratch My Itch " data-filter-classes="year-2012 cat-CD-VINYLS">
+                <h2 class="article-title">The Soul Snatchers - Scratch My Itch</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="PLAYLISTS-MIXES" data-author="None" data-content="Un mix Disco/Soul/funk par Waxist " data-filter-classes="year-2012 cat-PLAYLISTS-MIXES">
+                <h2 class="article-title">Un mix Disco/Soul/funk par Waxist</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">PLAYLISTS-MIXES</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Un titre du nouvel album de Groundation " data-filter-classes="year-2012 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Un titre du nouvel album de Groundation</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Bob James - Tappan Zee / Arrested Development - People Everyday " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Bob James - Tappan Zee / Arrested Development - People Everyday</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="FOCUS" data-author="None" data-content="Nick Waterhouse ou le rhythm 'n' blues décomplexé " data-filter-classes="year-2012 cat-FOCUS">
+                <h2 class="article-title">Nick Waterhouse ou le rhythm 'n' blues décomplexé</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="CD-VINYLS" data-author="None" data-content="The Roots - Undun " data-filter-classes="year-2011 cat-CD-VINYLS">
+                <h2 class="article-title">The Roots - Undun</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="NEWS" data-author="None" data-content="Wayne Henderson (The Crusaders, Sweet Talk, Father's Children, Roy Ayers, Pleasure, Side Effect, etc...) en concert à Paris " data-filter-classes="year-2011 cat-NEWS">
+                <h2 class="article-title">Wayne Henderson (The Crusaders, Sweet Talk, Father's Children, Roy Ayers, Pleasure, Side Effect, etc...) en concert à Paris</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Lee Fields vous offre le premier single de son prochain album. " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Lee Fields vous offre le premier single de son prochain album.</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="Tommy Youngblood - Tobacco Road " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Tommy Youngblood - Tobacco Road</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Quincy Jones – Midnight Soul Patrol " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Quincy Jones – Midnight Soul Patrol</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="CD-VINYLS" data-author="None" data-content="Radek Azul Band - Things You (Don't) Know " data-filter-classes="year-2011 cat-CD-VINYLS">
+                <h2 class="article-title">Radek Azul Band - Things You (Don't) Know</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="The Friends Of Distinction - Going In Circles " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">The Friends Of Distinction - Going In Circles</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="FOCUS" data-author="Bozar" data-content="Maya Azucena - Hallelujah " data-filter-classes="year-2011 cat-FOCUS">
+                <h2 class="article-title">Maya Azucena - Hallelujah</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Bozar
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="FOCUS" data-author="Bozar" data-content="Chic " data-filter-classes="year-2011 cat-FOCUS">
+                <h2 class="article-title">Chic</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Bozar
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="RIP" data-author="Soulfood" data-content="Décès de Cornell Dupree " data-filter-classes="year-2011 cat-RIP">
+                <h2 class="article-title">Décès de Cornell Dupree</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Soulfood
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">RIP</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LIVE" data-author="None" data-content="Wayne Henderson en croisade au New Morning " data-filter-classes="year-2012 cat-LIVE">
+                <h2 class="article-title">Wayne Henderson en croisade au New Morning</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LIVE</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Sylvia Striplin - You Can't Turn Me Away " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Sylvia Striplin - You Can't Turn Me Away</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Jean-Claude Pelletier et son orchestre - Hello Streakers ! " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Jean-Claude Pelletier et son orchestre - Hello Streakers !</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="LES-BLOGS" data-author="Michel-Guinand" data-content="Love Unlimited - I Should Have Known - 1972 " data-filter-classes="year-2010 cat-LES-BLOGS">
+                <h2 class="article-title">Love Unlimited - I Should Have Known - 1972</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ Michel-Guinand
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LES-BLOGS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2010" data-categories="LES-BLOGS" data-author="Michel-Guinand" data-content="Minnie Ripperton -Perfect Angel " data-filter-classes="year-2010 cat-LES-BLOGS">
+                <h2 class="article-title">Minnie Ripperton -Perfect Angel</h2>
+                <div class="article-meta">
+                    📅 2010 • ✍️ Michel-Guinand
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LES-BLOGS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="Wegofunk" data-content="The Sensational Saints - How Great Thou Art " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">The Sensational Saints - How Great Thou Art</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Wegofunk
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Goblin – Snip-Snap " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Goblin – Snip-Snap</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="PLAYLISTS-MIXES" data-author="mys35--" data-content="Listen To The Mix : War in the Ghetto by Disco-Boogie " data-filter-classes="year-2011 cat-PLAYLISTS-MIXES">
+                <h2 class="article-title">Listen To The Mix : War in the Ghetto by Disco-Boogie</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ mys35--
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">PLAYLISTS-MIXES</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="NEWS" data-author="Dr-Funkathus" data-content="Stones Throw, premières images du documentaire français " data-filter-classes="year-2011 cat-NEWS">
+                <h2 class="article-title">Stones Throw, premières images du documentaire français</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Dr-Funkathus
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="FOCUS" data-author="Bozar" data-content="En priant Dieu, il a trouvé Zhané " data-filter-classes="year-2011 cat-FOCUS">
+                <h2 class="article-title">En priant Dieu, il a trouvé Zhané</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ Bozar
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">FOCUS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="General Elektriks vous offre un titre inédit " data-filter-classes="year-2012 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">General Elektriks vous offre un titre inédit</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="WGF-DJ-S-Soiree-Funk-Soul" data-author="None" data-content="Let's Boogaloo! Avec Wegofunk dj's + Ol'stark (NYC) - Vendredi 2 Mars à l'Alimentation Générale (Paris) " data-filter-classes="year-2012 cat-WGF-DJ-S-Soiree-Funk-Soul">
+                <h2 class="article-title">Let's Boogaloo! Avec Wegofunk dj's + Ol'stark (NYC) - Vendredi 2 Mars à l'Alimentation Générale (Paris)</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">WGF-DJ-S-Soiree-Funk-Soul</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Jimmy Smith – Cherrystones " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Jimmy Smith – Cherrystones</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="Daft-Funk ? " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">Daft-Funk ?</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="PLAYLISTS-MIXES" data-author="None" data-content="Vibes4YourSoul special Wegofunk mix#2 - NuDisco Time " data-filter-classes="year-2012 cat-PLAYLISTS-MIXES">
+                <h2 class="article-title">Vibes4YourSoul special Wegofunk mix#2 - NuDisco Time</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">PLAYLISTS-MIXES</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="CD-VINYLS" data-author="None" data-content="Atomic Forest – Obsession " data-filter-classes="year-2012 cat-CD-VINYLS">
+                <h2 class="article-title">Atomic Forest – Obsession</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">CD-VINYLS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="George Benson - The World Is A Ghetto " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">George Benson - The World Is A Ghetto</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="NEWS" data-author="None" data-content="L'album de Lee Fields en écoute " data-filter-classes="year-2012 cat-NEWS">
+                <h2 class="article-title">L'album de Lee Fields en écoute</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">NEWS</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="GOODIES-VIDEO-MP3" data-author="None" data-content="Mayer Hawthorne vous souhaite un joyeux Noël ! " data-filter-classes="year-2011 cat-GOODIES-VIDEO-MP3">
+                <h2 class="article-title">Mayer Hawthorne vous souhaite un joyeux Noël !</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">GOODIES-VIDEO-MP3</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="RIP" data-author="None" data-content="Décès de Dobie Gray " data-filter-classes="year-2011 cat-RIP">
+                <h2 class="article-title">Décès de Dobie Gray</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">RIP</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2011" data-categories="LE-SON-DU-JOUR" data-author="J.-Renou" data-content="Carmen McRae - The Sound of Silence " data-filter-classes="year-2011 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Carmen McRae - The Sound of Silence</h2>
+                <div class="article-meta">
+                    📅 2011 • ✍️ J.-Renou
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Merl Saunders – After Midnight " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Merl Saunders – After Midnight</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+            <div class="article-card" data-year="2012" data-categories="LE-SON-DU-JOUR" data-author="None" data-content="Helen Smith - You Got To Be A Man " data-filter-classes="year-2012 cat-LE-SON-DU-JOUR">
+                <h2 class="article-title">Helen Smith - You Got To Be A Man</h2>
+                <div class="article-meta">
+                    📅 2012 • ✍️ None
+                </div>
+                <div class="article-excerpt">
+                    
+                </div>
+                <div class="article-categories">
+                    <span class="category-tag">LE-SON-DU-JOUR</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>🎵 Archives Wegofunk • Magazine Funk, Soul, Jazz & Latin (2006-2012)</p>
+        <p>Généré le 02/10/2025 à 14:55</p>
+    </div>
+    
+    <script>
+        // Fonctionnalité de recherche
+        const searchInput = document.querySelector('.search-input');
+        const articlesContainer = document.getElementById('articles-container');
+        const articles = document.querySelectorAll('.article-card');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        let currentFilter = 'all';
+        
+        // Recherche en temps réel
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            filterArticles(searchTerm, currentFilter);
+        });
+        
+        // Filtres par catégorie/année
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Retirer la classe active de tous les boutons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Ajouter la classe active au bouton cliqué
+                this.classList.add('active');
+                
+                currentFilter = this.dataset.filter;
+                const searchTerm = searchInput.value.toLowerCase();
+                filterArticles(searchTerm, currentFilter);
+            });
+        });
+        
+        function filterArticles(searchTerm, filter) {
+            articles.forEach(article => {
+                const title = article.querySelector('.article-title').textContent.toLowerCase();
+                const content = article.dataset.content.toLowerCase();
+                const author = article.dataset.author.toLowerCase();
+                const year = article.dataset.year;
+                const filterClasses = article.dataset.filterClasses;
+                
+                // Vérifier la recherche textuelle
+                const matchesSearch = searchTerm === '' || 
+                    title.includes(searchTerm) || 
+                    content.includes(searchTerm) || 
+                    author.includes(searchTerm);
+                
+                // Vérifier le filtre
+                const matchesFilter = filter === 'all' || filterClasses.includes(filter);
+                
+                // Afficher/masquer l'article
+                if (matchesSearch && matchesFilter) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+        
+        // Animation d'apparition progressive
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        articles.forEach(article => {
+            article.style.opacity = '0';
+            article.style.transform = 'translateY(20px)';
+            article.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(article);
+        });
+    </script>
+</body>
+</html>
