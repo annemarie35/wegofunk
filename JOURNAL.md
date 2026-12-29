@@ -97,12 +97,18 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 - `.gitignore` complété : les exports XML bruts (`backup_*.xml`), les bases (`*.db`) et le JSON structuré ne sont pas versionnés, car ils contiennent des e-mails de commentateurs.
 - Orientation proposée : un **site statique** dont le contenu est en Markdown (un fichier par article), généré avec Astro ou Eleventy et hébergé gratuitement, avec des redirections depuis les anciennes URL `…_aNNNN.html`. L'idée est de n'avoir aucun serveur à maintenir.
 - Piste à tester : comme les exports sont au format WXR, des outils existants (par exemple `wordpress-export-to-markdown`) pourraient faire une grande partie de la conversion.
+- Rangement des scripts : tous les scripts sont désormais dans `migration-scripts/`, et seules les données restent dans `data/`.
+  - `fetch_all_*.py` passe de `data/from-api-wmaker/` à `migration-scripts/fetch-api/` ;
+  - `reconstruct.js` et ses tests passent de `data/article-reconstruction/` à `migration-scripts/article-reconstruction/` ;
+  - `wp-to-json.mjs` passe de `data/xml-backups/` à `migration-scripts/xml/`.
+- Chemins corrigés : ils sont calculés depuis l'emplacement du script, et ne visent plus l'ancien dossier `data/api-wmaker-analysis/`.
+- Documentation du fonctionnement et des scripts à lancer : `documentation/fonctionnement-et-scripts.md`.
 
 ---
 
 ## Points d'attention
 
-- **Secrets** : la clé d'API et les signatures de méthodes sont dans `.envrc` (chargé par direnv, ignoré par Git). Le modèle sans valeurs est `.envrc.example`. Le 2026-12-29, elles ont été retirées de `wm-api.js` et des scripts `data/from-api-wmaker/fetch_all_*.py`, qui les lisent désormais dans l'environnement.
+- **Secrets** : la clé d'API et les signatures de méthodes sont dans `.envrc` (chargé par direnv, ignoré par Git). Le modèle sans valeurs est `.envrc.example`. Le 2026-12-29, elles ont été retirées de `wm-api.js` et des scripts `fetch_all_*.py` (aujourd'hui dans `migration-scripts/fetch-api/`), qui les lisent désormais dans l'environnement.
 - **Données personnelles (RGPD)** : les abonnés à la newsletter, les e-mails et adresses IP des commentateurs, les utilisateurs et les réponses aux formulaires. Rien de tout cela ne doit être publié.
 - **Médias** : les images et les sons sont hébergés chez Wmaker. Il faut les télécharger avant la fermeture.
 

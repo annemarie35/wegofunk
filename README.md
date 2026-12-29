@@ -32,3 +32,8 @@ Voici les options que j’ai identifiées :
 
 Une version "scrappée" était disponible, ainsi que les versions successives, sur [https://funk.free.fr/](https://funk.free.fr/). C'était un instanné pris en 2012. Hélas, free a supprimé récemment cet accès.
 Je suis donc partie sur les pistes 2 et 3. À savoir, récupérer un maximum de données.
+
+## Documentation
+
+- [Fonctionnement et scripts à lancer](documentation/fonctionnement-et-scripts.md)
+- [Journal du projet](JOURNAL.md)
