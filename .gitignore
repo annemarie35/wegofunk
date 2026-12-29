@@ -12,3 +12,11 @@ data/**
 
 # NODE_MODULES
 node_modules
+# RAW EXPORTS & DATABASES (contain personal data)
+backup_*.xml
+*.db
+first-tests/xml-to-files/wegofunk_articles_structured.json
+
+# SECRETS (direnv)
+.envrc
+.env

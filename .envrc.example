@@ -1,0 +1,10 @@
+# Secrets de l'API Wmaker, chargés par direnv. Copier vers .envrc, remplir, puis `direnv allow`.
+export WM_API_URL="https://www.wegofunk.com/api/"
+export WM_API_KEY=""
+# Secret de l'API : permet de calculer la signature de n'importe quelle méthode.
+export WM_API_SECRET=""
+# Signatures déjà connues : md5(secret + clé + méthode).
+export WM_API_SIG_POST_GETALL=""
+export WM_API_SIG_TAG_GETALL=""
+export WM_API_SIG_COMMENT_GETALL=""
+export WM_API_SIG_USER_GETALL=""
