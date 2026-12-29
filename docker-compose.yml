@@ -1,0 +1,29 @@
+# Base PostgreSQL locale pour la copie de la base Wmaker.
+# Voir migration-scripts/to-postgres/ et documentation/wmaker-legacy-analysis/schema-base.md.
+#
+#   docker compose up -d                 # démarrer
+#   docker compose exec -T db psql -v ON_ERROR_STOP=1 -U wegofunk -d wegofunk < data/postgres/wegofunk.sql
+#   docker compose down                  # arrêter (les données restent)
+#   docker compose down -v               # arrêter et effacer les données
+#
+# Le mot de passe vient de POSTGRES_PASSWORD (.envrc, chargé par direnv).
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: wegofunk
+      POSTGRES_USER: wegofunk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .envrc}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wegofunk -d wegofunk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

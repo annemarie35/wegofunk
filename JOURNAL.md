@@ -104,6 +104,18 @@ Exports CSV récupérés dans l'administration : les abonnés à la newsletter, 
 - Chemins corrigés : ils sont calculés depuis l'emplacement du script, et ne visent plus l'ancien dossier `data/api-wmaker-analysis/`.
 - Documentation du fonctionnement et des scripts à lancer : `documentation/fonctionnement-et-scripts.md`.
 
+## 2026-12-29 — Reconstitution de la base Wmaker dans PostgreSQL
+
+- Le code serveur et la base de Wmaker ne sont pas accessibles : seule une demande à Wmaker pourrait les obtenir. On reconstitue donc la base à partir de ce qu'on a.
+- `documentation/wmaker-legacy-analysis/schema-base.md` : le schéma déduit de l'API, du XML et des CSV, avec un niveau de confiance pour chaque relation. Ce qu'on y apprend :
+  - les rubriques et les dossiers sont une seule table ;
+  - les commentaires et les tags visent des objets de plusieurs types (article, galerie…) ;
+  - les comptes de la rédaction (`owner`) ne sont pas dans `user.getAll` ;
+  - les brèves ont leur propre numérotation, distincte de celle des articles.
+- `migration-scripts/to-postgres/` : `build-sql.mjs` écrit `data/postgres/wegofunk.sql` à partir des fichiers locaux, sans dépendance de plus, avec ses tests vitest.
+- `docker-compose.yml` : PostgreSQL 17 sur `127.0.0.1:5433`, avec le mot de passe dans `.envrc` (`POSTGRES_PASSWORD`).
+- Premier chargement : 3 901 articles, 74 rubriques, 1 418 commentaires, 2 635 tags, 1 572 articles XML (dont 218 pour les blogs Le Mange Disque et Dj Mys 35). Seuls 1 345 articles ont leur corps complet : il manque les exports XML de 2001 à 2009.
+
 ---
 
 ## Points d'attention

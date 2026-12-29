@@ -8,3 +8,6 @@ export WM_API_SIG_POST_GETALL=""
 export WM_API_SIG_TAG_GETALL=""
 export WM_API_SIG_COMMENT_GETALL=""
 export WM_API_SIG_USER_GETALL=""
+
+# Base PostgreSQL locale (docker-compose.yml), accessible sur 127.0.0.1:5433.
+export POSTGRES_PASSWORD=""

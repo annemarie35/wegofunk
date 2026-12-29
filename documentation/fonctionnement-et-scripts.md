@@ -21,13 +21,15 @@ Exports XML ──┐
               ├──► reconstitution d'un article (JSON) ──► site cible (à construire)
 API Wmaker ───┘
       └──► base SQLite / Postgres (outil d'exploration)
+
+API Wmaker + exports XML ──► base PostgreSQL reconstituée (schéma `wmaker`, dans Docker)
 ```
 
 ## 2. Organisation des dossiers
 
 | Dossier | Contenu | Versionné ? |
 |---|---|---|
-| `migration-scripts/` | Tous les scripts : `fetch-api/` (collecte via l'API), `article-reconstruction/`, `xml/`, `from-xml-to-db/`, le client `wm-api.js` | oui |
+| `migration-scripts/` | Tous les scripts : `fetch-api/` (collecte via l'API), `article-reconstruction/`, `xml/`, `from-xml-to-db/`, `to-postgres/`, le client `wm-api.js` | oui |
 | `first-tests/` | Les premiers essais : découpage du XML, prototype d'archive HTML | oui (sauf les exports XML bruts) |
 | `documentation/wmaker-legacy-analysis/` | La structure des données Wmaker (articles, commentaires, photos, utilisateurs…) | oui |
 | `activity/` | Le journal de chaque session de travail | oui |
@@ -62,6 +64,7 @@ direnv allow                    # à lancer dans un terminal ordinaire, hors de 
 | `WM_API_KEY` | La clé d'API (**obligatoire**) |
 | `WM_API_SECRET` | Le secret, qui permet de calculer la signature de **n'importe quelle** méthode |
 | `WM_API_SIG_<MÉTHODE>` | La signature déjà calculée d'une méthode. Exemple : `WM_API_SIG_POST_GETALL` pour `post.getAll` |
+| `POSTGRES_PASSWORD` | Le mot de passe de la base PostgreSQL locale lancée par `docker-compose.yml` (étape 6) |
 
 Chaque appel est signé : `api_sig = md5(WM_API_SECRET + WM_API_KEY + méthode)`.
 Seules les signatures de `post.getAll`, `tag.getAll`, `comment.getAll` et `user.getAll` sont connues pour l'instant. Pour les autres (`post.get`, `paragraph.getAll`, `post.getPJ`…), il faut renseigner `WM_API_SECRET`.
@@ -149,6 +152,40 @@ python scrape_images.py --db wegofunk.db --output ./public/images --only-covers 
 python scrape_images.py --db wegofunk.db --output ./public/images --limit 50      # essai sur 50 images
 ```
 
+### Étape 6 — Reconstituer la base Wmaker dans PostgreSQL
+
+Une copie locale de la base de Wmaker, organisée comme elle (voir le [schéma reconstitué](wmaker-legacy-analysis/schema-base.md)). Elle rassemble les réponses de l'API et les exports XML, y compris ceux des blogs.
+
+**1. Générer le fichier SQL**, sans réseau ni connexion à la base :
+```bash
+node migration-scripts/to-postgres/build-sql.mjs        # → data/postgres/wegofunk.sql
+```
+Le script lit `data/from-api-wmaker/` et tous les XML de `data/xml-backups/`. Quand deux exports couvrent la même période, le plus récent l'emporte. Il affiche le nombre de lignes par table.
+
+**2. Démarrer PostgreSQL** dans Docker (Colima doit tourner), avec `POSTGRES_PASSWORD` défini dans `.envrc` :
+```bash
+docker compose up -d                                    # postgres:17 sur 127.0.0.1:5433
+```
+
+**3. Charger le fichier** :
+```bash
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U wegofunk -d wegofunk < data/postgres/wegofunk.sql
+```
+Le fichier recrée le schéma `wmaker` dans une transaction : on peut le recharger autant de fois qu'on veut, et une erreur annule tout.
+
+**Se connecter** : `localhost`, port `5433`, base et utilisateur `wegofunk`, mot de passe dans `.envrc`. Ou bien `docker compose exec db psql -U wegofunk -d wegofunk`, puis `SET search_path = wmaker;`.
+
+| Objet | Contenu |
+|---|---|
+| `site`, `section`, `post`, `paragraph`, `comment`, `tag_link`, `gallery`, `admin_account`, `member` | les données de l'API |
+| `xml_item`, `xml_category`, `xml_comment` | les exports XML, blogs compris. Les adresses IP ne sont pas importées |
+| vue `article` | un article complet : métadonnées de l'API, corps du XML, tags, rubrique et dossier |
+| vues `post_without_section`, `duplicate_post_number` | les incohérences à étudier |
+
+Tests : `npx vitest run migration-scripts/to-postgres` (ils n'ont pas besoin de `data/`).
+
+Arrêter : `docker compose down`. Tout effacer, données comprises : `docker compose down -v`.
+
 ### Autres outils
 
 | Script | Usage |
@@ -165,3 +202,4 @@ python scrape_images.py --db wegofunk.db --output ./public/images --limit 50    
 - **Plusieurs identifiants pour un même article** :
   - `id` (ex. `59091081`) : l'identifiant interne, utilisé par l'API et dans l'URL du back-office `/admin/page/<id>/` ;
   - `number` (ex. `4171`) : le numéro public, dans l'URL `…_a4171.html`. C'est lui qu'il faudra garder pour les redirections.
+  - Les brèves ont **leur propre numérotation** : la brève 336 et l'article 336 coexistent. `number` n'est donc unique que pour un même type.
