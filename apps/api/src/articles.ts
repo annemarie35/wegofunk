@@ -36,7 +36,8 @@ export type ArticleRepository = {
   findByNumber(number: number): Promise<Article | null>;
 };
 
-const PUBLISHED = `site_id = 'main' AND status = 'publie' AND type IN ('article', 'lien')`;
+// Un article sans numéro n'a pas d'adresse : il est écarté.
+export const PUBLISHED = `site_id = 'main' AND status = 'publie' AND type IN ('article', 'lien') AND number IS NOT NULL`;
 
 const SUMMARY_COLUMNS = `
   number,

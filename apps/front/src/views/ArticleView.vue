@@ -10,17 +10,25 @@ const error = ref<string | null>(null)
 
 watch(
   () => props.number,
-  async (n) => {
+  async (n, _old, onCleanup) => {
+    // Si l'utilisateur change d'article avant la réponse, celle-ci est ignorée.
+    let stale = false
+    onCleanup(() => (stale = true))
     article.value = null
     error.value = null
+    document.title = 'Wegofunk'
     try {
-      article.value = await fetchArticle(Number(n))
-      document.title = `${article.value.title ?? 'Article'} · Wegofunk`
+      const result = await fetchArticle(Number(n))
+      if (stale) return
+      article.value = result
+      document.title = `${result.title ?? 'Article'} · Wegofunk`
     } catch (e) {
-      error.value =
-        e instanceof NotFoundError
-          ? "Cet article n'existe pas ou n'est pas publié. Revenez à la liste pour en choisir un autre."
-          : String(e)
+      if (stale) return
+      const notFound = e instanceof NotFoundError
+      error.value = notFound
+        ? "Cet article n'existe pas ou n'est pas publié. Revenez à la liste pour en choisir un autre."
+        : String(e)
+      document.title = `${notFound ? 'Article introuvable' : 'Erreur'} · Wegofunk`
     }
   },
   { immediate: true },

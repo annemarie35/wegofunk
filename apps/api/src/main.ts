@@ -1,13 +1,13 @@
 // Point d'entrée : relie la configuration, la base et le serveur, puis démarre.
 
 import closeWithGrace from "close-with-grace";
-import pg from "pg";
 import { createPgArticleRepository } from "./articles.ts";
 import { loadConfig } from "./config.ts";
+import { createPool } from "./db.ts";
 import { createServer } from "./server.ts";
 
 const config = loadConfig();
-const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 5 });
+const pool = createPool(config.databaseUrl);
 
 const server = await createServer({
   articles: createPgArticleRepository(pool),

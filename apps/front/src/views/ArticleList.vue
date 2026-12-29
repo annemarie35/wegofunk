@@ -20,12 +20,17 @@ const total = computed(() => data.value?.total.toLocaleString('fr-FR') ?? '')
 
 watch(
   page,
-  async (p) => {
+  async (p, _old, onCleanup) => {
+    // Si l'utilisateur change de page avant la réponse, celle-ci est ignorée.
+    let stale = false
+    onCleanup(() => (stale = true))
     error.value = null
+    document.title = p === 1 ? 'Wegofunk' : `Page ${p} · Wegofunk`
     try {
-      data.value = await fetchArticles(p)
+      const result = await fetchArticles(p)
+      if (!stale) data.value = result
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      if (!stale) error.value = e instanceof Error ? e.message : String(e)
     }
   },
   { immediate: true },
